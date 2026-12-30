@@ -24,7 +24,11 @@ jobs:
           URL=$(curl -s https://api.github.com/repos/MuzahidGithub/theos-ios-toolchain-linux/releases/latest | grep -o 'https://[^"]*linux-x86_64.tar.xz' | head -1)
           curl -L "$URL" -o toolchain.tar.xz
           tar -xf toolchain.tar.xz
-          echo "$PWD/toolchain/bin" >> "$GITHUB_PATH"
+          mkdir -p "$HOME/theos/toolchain/linux"
+          DIR=$(find "$PWD" -path "*/bin/clang" -type f | head -1)
+          ROOT=$(dirname "$(dirname "$DIR")")
+          rm -rf "$HOME/theos/toolchain/linux/iphone"
+          mv "$ROOT" "$HOME/theos/toolchain/linux/iphone"
 
       - name: Install SDK
         run: |

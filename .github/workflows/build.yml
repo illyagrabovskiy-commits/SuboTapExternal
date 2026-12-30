@@ -45,6 +45,8 @@ jobs:
           mkdir -p Payload
           cp -R "$APP" Payload/
           cp Info.plist Payload/SuboTap.app/Info.plist
+          Ldid=$(command -v ldid || echo "$HOME/theos/bin/ldid")
+          "$Ldid" -SSuboTap.entitlements Payload/SuboTap.app/SuboTap
           zip -r SuboTap.tipa Payload
 
       - name: Upload tipa

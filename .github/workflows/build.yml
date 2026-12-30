@@ -25,8 +25,9 @@ jobs:
 
       - name: Install SDK
         run: |
-          curl -L https://github.com/theos/sdks/releases/latest/download/iPhoneOS15.0.sdk.tar.gz -o sdk.tar.gz
-          tar -xf sdk.tar.gz -C $HOME/theos/sdks
+          git clone --depth=1 https://github.com/theos/sdks.git $HOME/sdks-tmp
+          mkdir -p $HOME/theos/sdks
+          cp -R $HOME/sdks-tmp/iPhoneOS15.0.sdk $HOME/theos/sdks/
 
       - name: Build
         run: make

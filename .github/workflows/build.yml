@@ -1,3 +1,33 @@
+name: Build SuboTap TIPA
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Theos
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git make curl xz-utils
+          git clone --recursive https://github.com/theos/theos.git $HOME/theos
+          echo "$HOME/theos/bin" >> $GITHUB_PATH
+
+      - name: Install toolchain
+        run: |
+          URL=$(curl -s https://api.github.com/repos/MuzahidGithub/theos-ios-toolchain-linux/releases/latest | grep -o 'https://[^"]*linux-x86_64.tar.xz' | head -1)
+          curl -L "$URL" -o toolchain.tar.xz
+          tar -xf toolchain.tar.xz
+          echo "$PWD/toolchain/bin" >> $GITHUB_PATH
+
+      - name: Install SDK
+        run: |
+          curl -L https://github.com/theos/sdks/releases/latest/download/iPhoneOS15.0.sdk.tar.gz -o sdk.tar.gz
+          tar -xf sdk.tar.gz -C $HOME/theos/sdks
+
       - name: Build
         run: make
 

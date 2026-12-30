@@ -1,0 +1,16 @@
+      - name: Build
+        run: make
+
+      - name: Package tipa
+        run: |
+          APP=$(find .theos -name "SuboTap.app" -type d | head -1)
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          cp Info.plist Payload/SuboTap.app/Info.plist
+          zip -r SuboTap.tipa Payload
+
+      - name: Upload tipa
+        uses: actions/upload-artifact@v4
+        with:
+          name: SuboTap-tipa
+          path: SuboTap.tipa

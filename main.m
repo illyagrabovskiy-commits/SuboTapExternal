@@ -1,4 +1,5 @@
 #import <UIKit/UIKit.h>
+#import <AVFoundation/AVFoundation.h>
 
 @interface HUDMainApplication : UIApplication
 @end
@@ -28,7 +29,6 @@
     btn.titleLabel.font = [UIFont boldSystemFontOfSize:14];
     [self.window.rootViewController.view addSubview:btn];
 
-    // фоновая аудио-сессия, чтобы жить в фоне
     AVAudioSession *s = AVAudioSession.sharedInstance;
     [s setCategory:AVAudioSessionCategoryPlayback error:nil];
     [s setActive:YES error:nil];
@@ -40,7 +40,8 @@
 
 int main(int argc, char *argv[]) {
     @autoreleasepool {
-        return UIApplicationMain(argc, argv, NSStringFromClass(HUDMainApplication.class),
+        return UIApplicationMain(argc, argv,
+                                 NSStringFromClass(HUDMainApplication.class),
                                  NSStringFromClass(HUDAppDelegate.class));
     }
 }
